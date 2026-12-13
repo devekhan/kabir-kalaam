@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kabir’s Kalaam</title>
+<meta name="claude:search" content="A private shayari notes app in a Neobrutalism cartoon style. Write, edit and pin notes with images and links, see each note as a collectible 2.5 x 3.5 inch card, print cards on 13x19 sheets, and back up by copy and paste. Similar to Google Keep without an account.">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Noto+Nastaliq+Urdu:wght@400;700&family=Noto+Sans+Devanagari:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#FFF4D6;--ink:#111;--pan:#fff;--acc:#FF6B6B;--sh:4px 4px 0 var(--ink);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1d1b2b;--ink:#f5f0e6;--pan:#2a2740}}
+:root[data-theme="dark"]{--bg:#1d1b2b;--ink:#f5f0e6;--pan:#2a2740}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Space Grotesk','Noto Sans Devanagari','Noto Nastaliq Urdu',sans-serif;line-height:1.6}
+header{padding:14px 14px 6px}
+h1{margin:0;font-size:26px;display:inline-block;background:#FFC93C;color:#111;border:3px solid #111;box-shadow:4px 4px 0 #111;padding:2px 12px;transform:rotate(-1.5deg)}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+button,input,textarea{font:inherit;color:var(--ink)}
+.b{border:3px solid var(--ink);background:var(--pan);box-shadow:var(--sh);padding:6px 12px;font-weight:700;cursor:pointer;border-radius:10px}
+.b:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--ink)}
+.b.on{background:#7BE0AD;color:#111}.b.red{background:var(--acc);color:#111}.b.y{background:#FFC93C;color:#111}
+#q{flex:1;min-width:140px;border:3px solid var(--ink);background:var(--pan);border-radius:10px;padding:8px 12px;box-shadow:var(--sh)}
+main{padding:6px 14px 110px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px}
+.n{border:3px solid #111;box-shadow:5px 5px 0 #111;border-radius:14px;padding:12px;cursor:pointer;color:#111;position:relative;overflow:hidden}
+.n h3{margin:0 0 4px;font-size:18px}.n p{margin:0;white-space:pre-wrap;max-height:9.5em;overflow:hidden;font-size:15px;line-height:1.9}
+.n img{width:100%;border:2px solid #111;border-radius:8px;margin:6px 0}
+.n small{display:block;margin-top:8px;font-size:12px;opacity:.75}.n a{color:#0b3d91;font-weight:700;word-break:break-all}
+.st{font-size:26px}.pin{position:absolute;right:10px;top:8px}
+.fab{position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom,0px));width:62px;height:62px;font-size:34px;border-radius:50%;padding:0;background:var(--acc);color:#111;z-index:5}
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.55);display:none;align-items:flex-end;justify-content:center;z-index:20;overflow:auto}
+.ov.show{display:flex}
+.ed{width:100%;max-width:560px;background:var(--pan);border:3px solid var(--ink);border-radius:18px 18px 0 0;padding:14px;margin-top:40px}
+.ed input,.ed textarea{width:100%;border:3px solid var(--ink);background:transparent;border-radius:10px;padding:8px 10px;margin-bottom:8px}
+.ed textarea{min-height:200px;line-height:2;font-size:17px}
+.sw{display:inline-block;width:30px;height:30px;border:3px solid var(--ink);border-radius:50%;margin:2px;cursor:pointer}.sw.on{box-shadow:0 0 0 3px var(--acc)}
+.sk{font-size:24px;cursor:pointer;padding:2px 5px;border-radius:8px;border:3px solid transparent}.sk.on{border-color:var(--ink)}
+.cards{display:flex;flex-wrap:wrap;gap:20px}
+.pc{width:2.5in;height:3.5in;border:3px solid #111;border-radius:14px;padding:.16in;overflow:hidden;position:relative;direction:ltr;box-shadow:5px 5px 0 #111;color:#111;font-size:11px;line-height:1.7}
+.pc h3{margin:2px 0;font-size:15px;line-height:1.5}.pc p{margin:0;white-space:pre-wrap}.pc img{width:100%;max-height:1in;object-fit:cover;border:2px solid #111;border-radius:6px}
+.pc .st{font-size:22px}.pc dl{margin:6px 0;display:grid;grid-template-columns:auto 1fr;gap:2px 10px;font-size:13px}.pc dt{font-weight:700}.pc dd{margin:0}
+.tg{position:absolute;left:.16in;right:.16in;bottom:.5in;border:2px dashed #111;padding:6px;text-align:center;font-weight:700;font-size:12px;background:rgba(255,255,255,.55);border-radius:8px}
+.pen{position:absolute;bottom:.16in;right:.2in;font-weight:700}
+.back{display:flex;flex-direction:column}
+#sheetv{position:fixed;inset:0;background:var(--bg);overflow:auto;display:none;z-index:30}#sheetv.show{display:block}
+.bar{position:sticky;left:0;top:0;padding:12px;background:var(--bg);z-index:2}
+.pg{width:13in;height:19in;display:grid;grid-template-columns:repeat(5,2.5in);grid-auto-rows:3.5in;justify-content:center;align-content:center;gap:.1in;background:#fff;margin:0 0 16px}
+.pg.bk{direction:rtl}.pg .pc{box-shadow:none}
+textarea.bk{width:100%;min-height:140px;border:3px solid var(--ink);background:var(--pan);border-radius:10px;padding:10px}
+@page{size:13in 19in;margin:0}
+@media print{body>*:not(#sheetv){display:none!important}#sheetv{position:static;overflow:visible}.bar{display:none}.pg{margin:0;page-break-after:always;break-after:page}}
+</style></head><body>
+<header><h1>🪶 Kabir’s Kalaam</h1>
+<div class="row"><input id="q" placeholder="Search shayari…" oninput="draw()"><button class="b on" id="t1" onclick="tab('n')">Notes</button><button class="b" id="t2" onclick="tab('c')">Cards</button><button class="b" id="t3" onclick="tab('b')">Backup</button></div></header>
+<main id="m"></main>
+<button class="b fab" onclick="openEd()" aria-label="New note">+</button>
+<div class="ov" id="ov"><div class="ed">
+<input id="et" placeholder="Title" dir="auto"><textarea id="eb" placeholder="Likho apna kalaam… Urdu, हिंदी or Roman" dir="auto"></textarea>
+<div id="eimg"></div>
+<div class="row"><label class="b">🖼 Image<input type="file" accept="image/*" id="ef" hidden onchange="pickImg(this)"></label><button class="b" onclick="rmImg()">No image</button><button class="b" id="ep" onclick="togPin()">📌 Pin</button></div>
+<div id="eth"></div><div id="esk"></div>
+<div class="row"><button class="b y" onclick="saveNote()">Save</button><button class="b" onclick="closeEd()">Cancel</button><button class="b red" id="ed" onclick="delNote()" style="margin-left:auto">Delete</button></div>
+</div></div>
+<div id="sheetv"><div class="bar"><button class="b" onclick="$('#sheetv').classList.remove('show')">← Back</button> <b>Print: open the ⋯ menu above this artifact → Export → PDF (13×19 in).</b> Page 1 fronts, page 2 backs (flip on long edge).</div><div id="sheets"></div></div>
+<script>
+const $=s=>document.querySelector(s),K='kabir_notes_v1';
+const TH=[['Mango','#FFC93C','#111'],['Mint','#7BE0AD','#111'],['Sky','#8EC9FF','#111'],['Rose','#FF9EC4','#111'],['Lilac','#C8A8FF','#111'],['Night','#2B2B3A','#fff']];
+const SK=['🌙','🪶','🌹','☕','🕊️','🔥','💔','✨','📜','🦋'];
+const A=['Khamoshi','Ishq','Intezaar','Sukoon','Junoon','Dard','Ummeed','Tanhai','Yaad','Khwab'],B=['ke Naam','ki Raat','ka Safar','ki Baarish','ka Nasha','ki Dastaan','ka Aks','ki Sargam'];
+let notes=[],cur=null,view='n',draft={};
+try{notes=JSON.parse(localStorage.getItem(K)||'[]')}catch(e){}
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(notes))}catch(e){}};
+const esc=s=>(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const lk=s=>esc(s).replace(/(https?:\/\/[^\s<]+)/g,'<a href="$1" target="_blank" rel="noopener" onclick="event.stopPropagation()">$1</a>');
+const hs=id=>[...id].reduce((a,c)=>a*31+c.charCodeAt(0)>>>0,7);
+const tag=n=>{const h=hs(n.id);return A[h%A.length]+' '+B[(h>>3)%B.length]+' · Kalaam No. '+String(n.no).padStart(3,'0')};
+const when=t=>{const d=new Date(t);return{day:d.toLocaleDateString('en-IN',{weekday:'long'}),time:d.toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit'}),date:d.toLocaleDateString('en-IN',{day:'numeric',month:'long'}),year:d.getFullYear()}};
+const th=n=>TH[n.th||0];
+function front(n){const t=th(n);return `<div class="pc" style="background:${t[1]};color:${t[2]}"><div class="st">${n.st}</div><h3 dir="auto">${esc(n.t)||'Untitled'}</h3>${n.img?`<img src="${n.img}">`:''}<p dir="auto">${esc(n.b)}</p></div>`}
+function back(n){const t=th(n),w=when(n.c);return `<div class="pc back" style="background:${t[1]};color:${t[2]}"><div class="st">${n.st}</div><dl><dt>Day</dt><dd>${w.day}</dd><dt>Time</dt><dd>${w.time}</dd><dt>Date</dt><dd>${w.date}</dd><dt>Year</dt><dd>${w.year}</dd></dl><div class="tg" style="color:#111">${tag(n)}</div><div class="pen">— Kabir</div></div>`}
+const sorted=()=>[...notes].sort((a,b)=>(b.pin?1:0)-(a.pin?1:0)||b.e-a.e);
+function tab(v){view=v;['n','c','b'].forEach((x,i)=>$('#t'+(i+1)).classList.toggle('on',x===v));draw()}
+function draw(){const q=$('#q').value.toLowerCase(),l=sorted().filter(n=>(n.t+n.b).toLowerCase().includes(q)),m=$('#m');
+if(view==='b'){m.innerHTML=`<p><b>Backup / Restore</b><br>Copy your backup, then save it in Google Drive (a Doc, Keep or any note). To restore, or to move notes between desktop and Android, paste it below.</p><div class="row"><button class="b y" onclick="doBackup()">Copy backup</button><button class="b" onclick="doRestore()">Restore from paste</button></div><textarea class="bk" id="bk" placeholder="Paste backup here…"></textarea><p id="bm"></p>`;return}
+if(!l.length){m.innerHTML='<p style="margin-top:30px;font-size:18px"><b>Koi kalaam nahi abhi.</b> Tap + to write your first shayari.</p>';return}
+if(view==='c'){m.innerHTML=`<div class="row"><button class="b y" onclick="sheet(notes.slice().sort((a,b)=>a.no-b.no))">🖨 All cards · 13×19</button></div><div class="cards">${l.map(n=>`<div><div onclick="this.dataset.f=this.dataset.f?'':1;this.innerHTML=this.dataset.f?back(find('${n.id}')):front(find('${n.id}'))">${front(n)}</div><div class="row"><button class="b" onclick="sheet([find('${n.id}')])">🖨 This card</button><button class="b" onclick="openEd('${n.id}')">✏️</button></div></div>`).join('')}</div><p>Tap a card to flip it.</p>`;return}
+m.innerHTML=`<div class="grid">${l.map(n=>{const t=th(n);return `<div class="n" style="background:${t[1]};color:${t[2]}" onclick="openEd('${n.id}')"><span class="pin">${n.pin?'📌':''}</span><div class="st">${n.st}</div><h3 dir="auto">${esc(n.t)||'Untitled'}</h3>${n.img?`<img src="${n.img}">`:''}<p dir="auto">${lk(n.b)}</p><small>Edited ${when(n.e).day}, ${when(n.e).date} ${when(n.e).year} · ${when(n.e).time}</small></div>`}).join('')}</div>`}
+const find=id=>notes.find(n=>n.id===id);
+function openEd(id){cur=id?find(id):null;draft=cur?{...cur}:{th:0,st:SK[0],pin:false,img:''};$('#et').value=draft.t||'';$('#eb').value=draft.b||'';$('#ed').style.display=cur?'':'none';$('#ed').textContent='Delete';edUI();$('#ov').classList.add('show')}
+function edUI(){$('#eth').innerHTML=TH.map((t,i)=>`<span class="sw ${draft.th===i?'on':''}" style="background:${t[1]}" onclick="draft.th=${i};edUI()" title="${t[0]}"></span>`).join('');$('#esk').innerHTML=SK.map(s=>`<span class="sk ${draft.st===s?'on':''}" onclick="draft.st='${s}';edUI()">${s}</span>`).join('');$('#eimg').innerHTML=draft.img?`<img src="${draft.img}" style="width:100%;border:3px solid var(--ink);border-radius:10px;margin-bottom:8px">`:'';$('#ep').classList.toggle('on',!!draft.pin)}
+const togPin=()=>{draft.pin=!draft.pin;edUI()},rmImg=()=>{draft.img='';edUI()},closeEd=()=>$('#ov').classList.remove('show');
+function pickImg(i){const f=i.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const s=Math.min(1,700/im.width),c=document.createElement('canvas');c.width=im.width*s;c.height=im.height*s;c.getContext('2d').drawImage(im,0,0,c.width,c.height);draft.img=c.toDataURL('image/jpeg',.7);edUI()};im.src=r.result};r.readAsDataURL(f)}
+function saveNote(){const t=$('#et').value.trim(),b=$('#eb').value;if(!t&&!b&&!draft.img){closeEd();return}const now=Date.now();
+if(cur){Object.assign(cur,draft,{t,b,e:now})}else{notes.push({...draft,t,b,id:now.toString(36)+Math.random().toString(36).slice(2,5),no:Math.max(0,...notes.map(n=>n.no))+1,c:now,e:now})}
+save();closeEd();draw()}
+function delNote(){const d=$('#ed');if(d.textContent!=='Delete'){notes=notes.filter(n=>n!==cur);save();closeEd();draw()}else d.textContent='Sure? Tap again'}
+function sheet(l){let h='';for(let i=0;i<l.length;i+=25){const c=l.slice(i,i+25);h+=`<div class="pg">${c.map(front).join('')}</div><div class="pg bk">${c.map(back).join('')}</div>`}$('#sheets').innerHTML=h;$('#sheetv').classList.add('show')}
+function doBackup(){const s=JSON.stringify({app:'kabir-kalaam',notes}),ta=$('#bk');ta.value=s;ta.select();let ok=false;try{navigator.clipboard.writeText(s).then(()=>$('#bm').textContent='Copied ✔ ('+notes.length+' notes). Paste it into Google Drive.')}catch(e){}try{ok=document.execCommand('copy')}catch(e){}if(ok)$('#bm').textContent='Copied ✔ ('+notes.length+' notes). Paste it into Google Drive.';else if(!$('#bm').textContent)$('#bm').textContent='Select all text above and copy it.'}
+function doRestore(){try{const d=JSON.parse($('#bk').value),n=d.notes;if(!Array.isArray(n))throw 0;n.forEach(x=>{const o=find(x.id);if(!o)notes.push(x);else if(x.e>o.e)Object.assign(o,x)});save();$('#bm').textContent='Restored ✔ '+notes.length+' notes now.'}catch(e){$('#bm').textContent='That is not a valid backup.'}}
+draw();
+</script></body></html>
